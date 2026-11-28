@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento Escolar</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============ TELA DE LOGIN ============ -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="login-logo-icon">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+                <h1>Monitoramento Escolar</h1>
+                <p>Acompanhe o desempenho dos alunos em tempo real</p>
+            </div>
+
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label>Perfil de acesso</label>
+                    <div class="profile-selector">
+                        <button type="button" class="profile-btn active" data-profile="admin">
+                            <i data-lucide="shield-check"></i>
+                            <span>Admin</span>
+                        </button>
+                        <button type="button" class="profile-btn" data-profile="professor">
+                            <i data-lucide="book-open"></i>
+                            <span>Professor</span>
+                        </button>
+                        <button type="button" class="profile-btn" data-profile="responsavel">
+                            <i data-lucide="users"></i>
+                            <span>Responsável</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-senha">Senha</label>
+                    <input type="password" id="login-senha" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i data-lucide="log-in"></i> Entrar
+                </button>
+            </form>
+
+            <p class="login-hint">
+                <i data-lucide="info"></i>
+                Autenticação em desenvolvimento — entre com qualquer credencial.
+            </p>
+        </div>
+    </div>
+
+    <!-- ============ APP (após login) ============ -->
+    <div id="app" class="app hidden">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+                <div>
+                    <span class="sidebar-brand-name">Monitoramento</span>
+                    <span class="sidebar-brand-sub">Escolar</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">Principal</div>
+                <a href="#/dashboard" class="nav-item" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </a>
+                <a href="#/alunos" class="nav-item" data-view="alunos">
+                    <i data-lucide="user-round"></i><span>Alunos</span>
+                </a>
+                <a href="#/frequencia" class="nav-item" data-view="frequencia">
+                    <i data-lucide="calendar-check"></i><span>Frequência</span>
+                </a>
+                <a href="#/notas" class="nav-item" data-view="notas">
+                    <i data-lucide="clipboard-list"></i><span>Notas</span>
+                </a>
+                <a href="#/ocorrencias" class="nav-item" data-view="ocorrencias">
+                    <i data-lucide="alert-triangle"></i><span>Ocorrências</span>
+                </a>
+
+                <div class="nav-section">Comunicação</div>
+                <a href="#/relatorios" class="nav-item" data-view="relatorios">
+                    <i data-lucide="file-text"></i><span>Relatórios</span>
+                </a>
+                <a href="#/solicitacoes" class="nav-item" data-view="solicitacoes">
+                    <i data-lucide="inbox"></i><span>Solicitações</span>
+                </a>
+                <a href="#/responsaveis" class="nav-item" data-view="responsaveis">
+                    <i data-lucide="users"></i><span>Responsáveis</span>
+                </a>
+
+                <div class="nav-section">Estrutura</div>
+                <a href="#/estrutura" class="nav-item" data-view="estrutura">
+                    <i data-lucide="school"></i><span>Estrutura Escolar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-chip">
+                    <div class="user-avatar" id="user-avatar">A</div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Admin</span>
+                        <span class="user-role" id="user-role">Administrador</span>
+                    </div>
+                    <button id="btn-logout" class="btn-icon" title="Sair">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h2 id="page-title">Dashboard</h2>
+                    <p id="page-subtitle">Visão geral do sistema</p>
+                </div>
+                <div class="topbar-actions">
+                    <span class="topbar-date" id="topbar-date"></span>
+                </div>
+            </header>
+
+            <div id="view-container" class="view-container">
+                <!-- Views renderizadas via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal genérico -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal</h3>
+                <button class="btn-icon" id="modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/views/dashboard.js"></script>
+    <script src="js/views/alunos.js"></script>
+    <script src="js/views/frequencia.js"></script>
+    <script src="js/views/notas.js"></script>
+    <script src="js/views/ocorrencias.js"></script>
+    <script src="js/views/relatorios.js"></script>
+    <script src="js/views/solicitacoes.js"></script>
+    <script src="js/views/responsaveis.js"></script>
+    <script src="js/views/estrutura.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
